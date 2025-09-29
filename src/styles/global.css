@@ -1,0 +1,139 @@
+:root {
+  /* Color Palette */
+  --primary-dark: #1a2a3a;
+  --primary-medium: #2c3e50;
+  --primary-light: #34495e;
+  --accent-gold: #d4af37;
+  --accent-copper: #b87333;
+  --accent-brass: #cd9575;
+  --text-light: #f5f5f5;
+  --text-dark: #333;
+  --background-dark: #121212;
+  --background-light: #f0f0f0;
+  --background-paper: #f8f3e3;
+  --shadow-color: rgba(0, 0, 0, 0.5);
+  
+  /* Typography */
+  --font-heading: 'Trajan Pro', serif;
+  --font-subheading: 'Playfair Display', serif;
+  --font-body: 'Roboto', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--background-dark);
+  color: var(--text-light);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+h1 {
+  font-size: 2.5rem;
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+h3 {
+  font-size: 1.75rem;
+}
+
+p {
+  margin-bottom: 1rem;
+}
+
+a {
+  color: var(--accent-gold);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--accent-brass);
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-body);
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--accent-gold);
+  color: var(--text-dark);
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background-color: var(--accent-brass);
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Steampunk-specific styles */
+.steampunk-border {
+  border: 2px solid var(--accent-brass);
+  border-radius: 5px;
+  box-shadow: 0 0 10px var(--shadow-color);
+  padding: 1rem;
+  background-color: var(--background-paper);
+  position: relative;
+}
+
+.steampunk-border::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  border: 1px solid var(--accent-copper);
+  border-radius: 10px;
+  z-index: -1;
+}
+
+.gear-decoration {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  background-image: url('/src/assets/gear.svg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.2;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--primary-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-brass);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-gold);
+}
